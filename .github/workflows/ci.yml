@@ -31,5 +31,5 @@ jobs:
       - name: Upload Ledger Report
         uses: actions/upload-artifact@v7
         with:
-          name: ledger-report
+          name: payment-ledger-report
           path: REPORT.md
