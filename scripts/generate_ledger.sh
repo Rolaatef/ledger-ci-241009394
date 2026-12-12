@@ -1,9 +1,9 @@
-
 #!/bin/bash
 exec > >(tee REPORT.md) 2>&1
 
 # High value transaction limit
 HIGH_VALUE_LIMIT=700
+MAINTAINER_ID="241009394"
 
 # Get input directory (default: batches)
 INPUT_DIR="${1:-batches}"
@@ -70,6 +70,8 @@ done
 # Generate report
 echo "Ledger Report"
 echo "============="
+echo "Maintainer ID: $MAINTAINER_ID"
+echo "high_value_limit: $HIGH_VALUE_LIMIT"
 echo "Total Transactions: $total"
 echo "Approved Volume: \$$approved_volume"
 echo "Flagged or Declined: $issues"
