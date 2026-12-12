@@ -4,10 +4,32 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
 
 jobs:
   ledger-ci-gate:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Initial test
-        run: echo "Ledger CI is working"
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Run Quality Checks
+        run: bash scripts/check_ledger.sh
+
+      - name: Generate Ledger Report
+        run: bash scripts/generate_ledger.sh
+
+      - name: Display Ledger Report
+        run: cat REPORT.md
+
+      - name: Add Report to Job Summary
+        run: cat REPORT.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Ledger Report
+        uses: actions/upload-artifact@v7
+        with:
+          name: ledger-report
+          path: REPORT.md
