@@ -1,0 +1,13 @@
+name: Ledger CI
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  ledger-ci-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Initial test
+        run: echo "Ledger CI is working"

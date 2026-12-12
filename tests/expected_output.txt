@@ -1,0 +1,11 @@
+Ledger Report
+=============
+Total Transactions: 5
+Approved Volume: $2300
+Flagged or Declined: 2
+High-Value Transactions (>700): 3
+
+Category Summary:
+- electronics: 2 transactions ($420 approved, 1 issues) [REVIEW]
+- food: 1 transactions ($780 approved, 0 issues) [CLEAR]
+- travel: 2 transactions ($1100 approved, 1 issues) [REVIEW]
